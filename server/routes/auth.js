@@ -1,4 +1,3 @@
-
 const express = require('express')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
@@ -10,11 +9,12 @@ const router = express.Router()
 
 const COOKIE_NAME = 'datacanvas_token'
 const TOKEN_EXPIRY = 24 * 60 * 60 * 1000
+const isProduction = process.env.NODE_ENV === 'production'
 
 const cookieOptions = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === 'production',
-  sameSite: 'lax',
+  secure: isProduction,
+  sameSite: isProduction ? 'none' : 'lax',
   path: '/',
   maxAge: TOKEN_EXPIRY,
 }
