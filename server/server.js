@@ -5,7 +5,7 @@ const cors = require('cors')
 const cookieParser = require('cookie-parser')
 
 const app = express()
-const PORT = 5000
+const PORT = process.env.PORT || 5000
 
 const db = require('./config/database')
 const datasetRoutes = require('./routes/datasets')
@@ -13,9 +13,27 @@ const queryRoutes = require('./routes/queries')
 const authRoutes = require('./routes/auth')
 const dashboardRoutes = require('./routes/dashboards')
 
+// Trust Render's reverse proxy so secure cookies and protocol headers work properly
+app.set('trust proxy', 1)
+
 // Middleware
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.CLIENT_URL,
+].filter(Boolean)
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (
+      !origin ||
+      allowedOrigins.includes(origin) ||
+      origin.endsWith('.vercel.app')
+    ) {
+      callback(null, true)
+    } else {
+      callback(new Error('Not allowed by CORS'))
+    }
+  },
   credentials: true,
 }))
 
