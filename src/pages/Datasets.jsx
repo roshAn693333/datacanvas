@@ -33,7 +33,7 @@ function Datasets({ datasets = [], onDatasetsUpdated }) {
 
     async function fetchEnrichedDatasets() {
       try {
-        const response = await fetch('http://localhost:5000/api/datasets', {
+        const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets`, {
           credentials: 'include',
         })
         const result = await response.json()

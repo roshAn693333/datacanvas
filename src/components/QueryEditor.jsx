@@ -108,7 +108,7 @@ function QueryEditor({
 
       try {
         const response = await fetch(
-          'http://localhost:5000/api/datasets/report-data',
+          `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/execute`,
           {
             method: 'POST',
             credentials: 'include',
@@ -189,7 +189,7 @@ function QueryEditor({
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/queries/execute',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/execute`,
         {
           method: 'POST',
           credentials: 'include',
@@ -286,7 +286,7 @@ function QueryEditor({
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/queries/saved',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/saved`,
         {
           method: 'POST',
           credentials: 'include',

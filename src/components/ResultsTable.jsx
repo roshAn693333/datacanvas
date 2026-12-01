@@ -196,7 +196,7 @@ function ResultsTable({
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/dashboards/widgets',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/dashboards/widgets`,
         {
           method: 'POST',
           credentials: 'include',

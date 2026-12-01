@@ -103,7 +103,7 @@ function DataCleaner({ dataset, onClose, onDatasetCleaned }) {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/datasets/${dataset.id}/health`,
+          `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets/${dataset.id}/health`,
           {
             credentials: 'include',
           }
@@ -201,7 +201,7 @@ function DataCleaner({ dataset, onClose, onDatasetCleaned }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/datasets/${dataset.id}/clean`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets/${dataset.id}/clean`,
         {
           method: 'POST',
           credentials: 'include',
@@ -260,7 +260,7 @@ function DataCleaner({ dataset, onClose, onDatasetCleaned }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/datasets/${dataset.id}/restore`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets/${dataset.id}/restore`,
         {
           method: 'POST',
           credentials: 'include',
@@ -304,7 +304,9 @@ function DataCleaner({ dataset, onClose, onDatasetCleaned }) {
 
   function handleSelectPresetFromGuide(ruleValue) {
     setAction(ruleValue)
-    setStatusMessage(`Selected "${CLEANING_ACTIONS.find((a) => a.value === ruleValue)?.label}" below — choose your target column and click Apply Cleaning Step.`)
+    setStatusMessage(
+      `Selected "${CLEANING_ACTIONS.find((a) => a.value === ruleValue)?.label}" below — choose your target column and click Apply Cleaning Step.`
+    )
   }
 
   if (!dataset) {

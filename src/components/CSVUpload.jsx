@@ -1,4 +1,3 @@
-
 import { useRef, useState } from 'react'
 import Papa from 'papaparse'
 import * as XLSX from 'xlsx'
@@ -203,7 +202,7 @@ function CSVUpload({ onParsed, onUploaded }) {
       formData.append('file', selectedFile)
 
       const response = await fetch(
-        'http://localhost:5000/api/datasets/upload',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets/upload`,
         {
           method: 'POST',
           credentials: 'include',

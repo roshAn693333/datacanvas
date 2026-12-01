@@ -68,12 +68,12 @@ function Topbar() {
         setSearchError('')
 
         const [datasetResponse, queryResponse] = await Promise.all([
-          fetch('http://localhost:5000/api/datasets', {
+          fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets`, {
             credentials: 'include',
             signal: controller.signal,
           }),
 
-          fetch('http://localhost:5000/api/queries/saved', {
+          fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/saved`, {
             credentials: 'include',
             signal: controller.signal,
           }),

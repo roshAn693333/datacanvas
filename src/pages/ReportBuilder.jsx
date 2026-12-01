@@ -37,7 +37,7 @@ import {
 
 import { analyzeDatasets } from '../utils/reportAnalyzer'
 
-const API_BASE = 'http://localhost:5000/api'
+const API_BASE = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`
 const API_URL = `${API_BASE}/datasets/report-data`
 const HISTORY_URL = `${API_BASE}/queries/history`
 const EXECUTE_URL = `${API_BASE}/queries/execute`

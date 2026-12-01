@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import QueryChartStage, { parseLooseNumber } from '../components/QueryChartStage'
 
-const API_BASE = 'http://localhost:5000/api'
+const API_BASE = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`
 const HISTORY_URL = `${API_BASE}/queries/history`
 const EXECUTE_URL = `${API_BASE}/queries/execute`
 const DATASETS_URL = `${API_BASE}/datasets`

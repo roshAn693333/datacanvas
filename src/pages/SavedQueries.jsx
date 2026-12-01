@@ -22,7 +22,7 @@ function SavedQueries() {
       setError('')
 
       const response = await fetch(
-        'http://localhost:5000/api/queries/saved',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/saved`,
         {
           credentials: 'include',
         }
@@ -57,7 +57,7 @@ function SavedQueries() {
       setDeletingId(id)
 
       const response = await fetch(
-        `http://localhost:5000/api/queries/saved/${id}`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/queries/saved/${id}`,
         {
           method: 'DELETE',
           credentials: 'include',

@@ -33,7 +33,7 @@ import DataInsights from '../components/DataInsights'
 import QueryAnalytics from '../components/QueryAnalytics'
 import LiveDashboardSection from '../components/LiveDashboardSection'
 
-const API = 'http://localhost:5000/api'
+const API = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`
 
 const quickLinks = [
   {

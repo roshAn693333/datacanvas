@@ -44,7 +44,7 @@ function App() {
   const fetchDatasets = useCallback(async () => {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/datasets',
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/datasets`,
         {
           credentials: 'include',
         }
