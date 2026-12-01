@@ -42,3 +42,5 @@ datacanvas/
 ### Automated Data Analysis Report (PDF Export)
 ![DataCanvas Report Summary](screenshots/report-summary.png)
 ![DataCanvas Report Charts](screenshots/report-charts.png)
+
+**[Watch the DataCanvas Walkthrough on LinkedIn](https://lnkd.in/p/dpjX_8fp)**
