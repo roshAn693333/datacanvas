@@ -29,3 +29,16 @@ datacanvas/
 │   └── utils/           # reportAnalyzer and helper utilities
 ├── server/              # Express backend, API routes, and database connection
 └── README.md
+## Screenshots
+
+### Authentication & Overview Dashboard
+![DataCanvas Overview](screenshots/overview.png)
+![DataCanvas Query Activity](screenshots/dashboard-activity.png)
+
+### SQL Editor & Query Results
+![DataCanvas SQL Editor](screenshots/sql-editor.png)
+![DataCanvas Query Results](screenshots/query-results.png)
+
+### Automated Data Analysis Report (PDF Export)
+![DataCanvas Report Summary](screenshots/report-summary.png)
+![DataCanvas Report Charts](screenshots/report-charts.png)
