@@ -1,0 +1,54 @@
+:root {
+  --dc-canvas: #070b12;
+  --dc-surface: #0e1420;
+  --dc-surface-elevated: #141c2c;
+  --dc-border: #1f2a3d;
+  --dc-border-hover: #36d9c5;
+  --dc-data-white: #ffffff;
+  --dc-data-secondary: #d4dce8;
+  --dc-muted: #8895ab;
+  --dc-accent: #36d9c5;
+  --dc-accent-secondary: #38bdf8;
+}
+
+html,
+body,
+#root {
+  background-color: var(--dc-canvas);
+  color: var(--dc-data-white);
+}
+
+/* Unify dark cards and canvas blocks across pages while keeping structure */
+.bg-black {
+  background-color: var(--dc-canvas) !important;
+}
+
+.bg-\[\#090909\],
+.bg-\[\#0A0A0A\],
+.bg-\[\#0a0a0a\] {
+  background-color: var(--dc-surface) !important;
+}
+
+.bg-\[\#111111\],
+.bg-\[\#121212\],
+.bg-\[\#141414\],
+.bg-\[\#0E0E0E\],
+.bg-\[\#0D0D0D\] {
+  background-color: var(--dc-surface-elevated) !important;
+}
+
+.border-\[\#242424\],
+.border-\[\#262626\],
+.border-\[\#222222\],
+.border-\[\#292929\],
+.border-\[\#333333\] {
+  border-color: var(--dc-border) !important;
+}
+
+/* Keep data values, numbers, and table cells crisp white */
+table td,
+table th,
+pre,
+code {
+  color: var(--dc-data-white);
+}
