@@ -33,6 +33,11 @@ function QueryEditor({
   const lastAutoQueryRef = useRef('')
   const appliedHandoffKeyRef = useRef('')
 
+  // Find the selected dataset
+  const selectedDataset = datasets.find(
+    (dataset) => String(dataset.id) === datasetId
+  )
+
   // Apply incoming query & dataset when navigated from Query History ("Run in Editor")
   useEffect(() => {
     const cleanInitialQuery = typeof initialQuery === 'string' ? initialQuery.trim() : ''
@@ -72,13 +77,13 @@ function QueryEditor({
       return
     }
 
-    const selectedDataset = datasets.find(
+    const currentDataset = datasets.find(
       (dataset) => String(dataset.id) === datasetId
     )
 
-    if (!selectedDataset?.table_name) return
+    if (!currentDataset?.table_name) return
 
-    const autoQuery = `SELECT * FROM "${selectedDataset.table_name}" LIMIT 10;`
+    const autoQuery = `SELECT * FROM "${currentDataset.table_name}" LIMIT 10;`
 
     // Preserve custom or handoff SQL when changing or refreshing datasets
     if (
@@ -96,12 +101,14 @@ function QueryEditor({
   // Fetch columns & sample rows for the active dataset to power SQL suggestions
   useEffect(() => {
     const numericId = Number(datasetId)
-    if (!numericId) {
+    if (!numericId || !selectedDataset?.table_name) {
       setDatasetSchema([])
       return
     }
 
     let cancelled = false
+    const safeTable = `"${String(selectedDataset.table_name).replace(/"/g, '""')}"`
+    const previewQuery = `SELECT * FROM ${safeTable} LIMIT 25`
 
     async function fetchSchema() {
       setLoadingSchema(true)
@@ -116,18 +123,20 @@ function QueryEditor({
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              datasetIds: [numericId],
+              datasetId: numericId,
+              query: previewQuery,
             }),
           }
         )
 
         const result = await response.json()
 
-        if (!cancelled && response.ok && result.success && result.datasets?.[0]) {
-          const activeData = result.datasets[0]
-          setDatasetSchema(
-            inferDatasetSchema(activeData.columns, activeData.rows)
-          )
+        if (!cancelled && response.ok && result.success) {
+          const rows = Array.isArray(result.results) ? result.results : []
+          const columns = rows.length > 0 ? Object.keys(rows[0]) : []
+          setDatasetSchema(inferDatasetSchema(columns, rows))
+        } else if (!cancelled) {
+          setDatasetSchema([])
         }
       } catch {
         if (!cancelled) {
@@ -145,12 +154,7 @@ function QueryEditor({
     return () => {
       cancelled = true
     }
-  }, [datasetId])
-
-  // Find the selected dataset
-  const selectedDataset = datasets.find(
-    (dataset) => String(dataset.id) === datasetId
-  )
+  }, [datasetId, selectedDataset?.table_name])
 
   // Copy table name
   const handleCopyTableName = async () => {
